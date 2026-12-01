@@ -103,6 +103,9 @@ describe('export filename schema', () => {
     expect(exportFilenameSchema.safeParse('trailing space.md ').success).toBe(false);
     expect(exportFilenameSchema.safeParse('trailingdot.md.').success).toBe(false);
     expect(exportFilenameSchema.safeParse('con.md').success).toBe(false);
+    expect(exportFilenameSchema.safeParse('CON .md').success).toBe(false);
+    expect(exportFilenameSchema.safeParse('com1 .md').success).toBe(false);
+    expect(exportFilenameSchema.safeParse('LPT9 .md').success).toBe(false);
     expect(exportFilenameSchema.safeParse('LPT1.md').success).toBe(false);
     expect(exportFilenameSchema.safeParse('').success).toBe(false);
     expect(exportFilenameSchema.safeParse(`${'a'.repeat(101)}.md`).success).toBe(false);

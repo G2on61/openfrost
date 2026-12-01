@@ -21,7 +21,10 @@ export const exportFilenameSchema = z
   .refine((name) => !name.endsWith(' ') && !name.endsWith('.'), {
     message: 'must not end with a space or dot',
   })
-  .refine((name) => !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])\./i.test(name), {
+  .refine((name) => {
+    const stem = (name.split('.')[0] ?? '').replace(/[ .]+$/, '');
+    return !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(stem);
+  }, {
     message: 'reserved Windows device name',
   });
 export type ExportFilename = z.infer<typeof exportFilenameSchema>;
